@@ -487,6 +487,29 @@ function normalizeChip(name) {
 
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
+const POST_FLASH_REBOOT_DELAY_MS = 2000;
+
+async function forceRebootAfterFlash(loader, transport, chipName) {
+  await delay(POST_FLASH_REBOOT_DELAY_MS);
+  if (normalizeChip(chipName) === "esp8266") {
+    // Stub command ESP_RUN_USER_CODE (soft_reset) jumps straight to the app.
+    try {
+      await loader.after("soft_reset");
+      return "soft_reset";
+    } catch (e) { /* fall back to hardware reset */ }
+  }
+  try {
+    await loader.after("hard_reset");
+    return "hard_reset";
+  } catch (e) { /* fall back to raw serial signals */ }
+  await transport.setDTR(false);
+  await transport.setRTS(true);
+  await delay(120);
+  await transport.setRTS(false);
+  await delay(200);
+  return "rts_reset";
+}
+
 async function flashFlow() {
   if (busy || !selected) return;
   const board = selectedBoard();
@@ -611,8 +634,13 @@ async function flashFlow() {
 
     setProgress(100);
     log("gravacao concluida com sucesso!", "ok");
-    log("reiniciando o controlador...", "sys");
-    try { await loader.after("hard_reset"); } catch (e) { log("reset por software nao disponivel — religue manualmente.", "warn"); }
+    log("aguardando 2 s para reiniciar o controlador...", "sys");
+    try {
+      const resetMode = await forceRebootAfterFlash(loader, transport, chipName);
+      log("reinicio forcado enviado (" + resetMode + ").", "ok");
+    } catch (e) {
+      log("reset por software nao disponivel - religue manualmente.", "warn");
+    }
     log("pronto! Se o firmware nao iniciar sozinho, desligue e ligue o controlador.", "ok");
     hideDoneModal();
     scheduleDoneModal();
