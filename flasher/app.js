@@ -488,8 +488,51 @@ function normalizeChip(name) {
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const POST_FLASH_REBOOT_DELAY_MS = 2000;
+const USB_JTAG_SERIAL_PID = 0x1001;
 
-async function forceRebootAfterFlash(loader, transport, chipName) {
+function isUsbJtagPort(port, transport) {
+  try {
+    const info = port && port.getInfo ? port.getInfo() : null;
+    if (info && info.usbProductId != null) return info.usbProductId === USB_JTAG_SERIAL_PID;
+  } catch (e) { /* fall back to transport */ }
+  try {
+    return !!(transport && typeof transport.getPid === "function"
+      && transport.getPid() === USB_JTAG_SERIAL_PID);
+  } catch (e) { return false; }
+}
+
+// Native USB-Serial/JTAG chips (ESP32-C3/C5/S3 on the internal USB) ignore
+// the classic EN pulse. esptool-js's own UsbJtagSerialReset sequence toggles
+// RTS/DTR so the peripheral pulses the core reset and boots the app again.
+async function usbJtagSerialReset(transport) {
+  await transport.setRTS(false);
+  await transport.setDTR(false);
+  await delay(100);
+  await transport.setDTR(true);
+  await transport.setRTS(false);
+  await delay(100);
+  await transport.setRTS(true);
+  await transport.setDTR(false);
+  await transport.setRTS(true);
+  await delay(100);
+  try {
+    await transport.setRTS(false);
+  } catch (e) {
+    return; // chip may already be re-enumerating
+  }
+  try { await transport.setDTR(false); } catch (e) { /* USB re-enumerating */ }
+}
+
+async function classicHardReset(transport) {
+  // Pulse EN low->high with GPIO0 released (DTR false), then let it boot.
+  await transport.setDTR(false);
+  await transport.setRTS(true);
+  await delay(100);
+  await transport.setRTS(false);
+  await delay(200);
+}
+
+async function forceRebootAfterFlash(loader, transport, chipName, port) {
   await delay(POST_FLASH_REBOOT_DELAY_MS);
   if (normalizeChip(chipName) === "esp8266") {
     // Stub command ESP_RUN_USER_CODE (soft_reset) jumps straight to the app.
@@ -498,16 +541,12 @@ async function forceRebootAfterFlash(loader, transport, chipName) {
       return "soft_reset";
     } catch (e) { /* fall back to hardware reset */ }
   }
-  try {
-    await loader.after("hard_reset");
-    return "hard_reset";
-  } catch (e) { /* fall back to raw serial signals */ }
-  await transport.setDTR(false);
-  await transport.setRTS(true);
-  await delay(120);
-  await transport.setRTS(false);
-  await delay(200);
-  return "rts_reset";
+  if (isUsbJtagPort(port, transport)) {
+    await usbJtagSerialReset(transport);
+    return "usb_jtag_reset";
+  }
+  await classicHardReset(transport);
+  return "hard_reset";
 }
 
 async function flashFlow() {
@@ -636,7 +675,7 @@ async function flashFlow() {
     log("gravacao concluida com sucesso!", "ok");
     log("aguardando 2 s para reiniciar o controlador...", "sys");
     try {
-      const resetMode = await forceRebootAfterFlash(loader, transport, chipName);
+      const resetMode = await forceRebootAfterFlash(loader, transport, chipName, port);
       log("reinicio forcado enviado (" + resetMode + ").", "ok");
     } catch (e) {
       log("reset por software nao disponivel - religue manualmente.", "warn");
