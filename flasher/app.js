@@ -501,9 +501,42 @@ function isUsbJtagPort(port, transport) {
   } catch (e) { return false; }
 }
 
-// Native USB-Serial/JTAG chips (ESP32-C3/C5/S3 on the internal USB) ignore
-// the classic EN pulse. esptool-js's own UsbJtagSerialReset sequence toggles
-// RTS/DTR so the peripheral pulses the core reset and boots the app again.
+// Native USB-Serial/JTAG chips (ESP32-C3/C5 on the internal USB) do not
+// restart with the classic EN pulse, and the RTS/DTR USB-JTAG sequence only
+// resets the core without re-sampling the boot mode, leaving the chip in
+// download/stub mode. Trigger a full system reset through the RTC/LP
+// watchdog instead (same method as esptool's --after watchdog-reset).
+const WATCHDOG_RESET_REGS = {
+  esp32c3: { config0: 0x60008090, config1: 0x60008094, protect: 0x600080a8, key: 0x50d83aa1 },
+  esp32c5: { config0: 0x600b1c00, config1: 0x600b1c04, protect: 0x600b1c18, key: 0x50d83aa1 }
+};
+const WATCHDOG_CONFIG0 = 0xd0000102;
+const WATCHDOG_TIMEOUT = 2000;
+
+async function watchdogReset(loader, transport, chipName) {
+  const regs = WATCHDOG_RESET_REGS[normalizeChip(chipName)];
+  if (!regs || typeof loader.writeReg !== "function") return false;
+  // Release the boot-strap line before the WDT fires so the chip boots from
+  // flash on the new reset instead of back into download mode.
+  try {
+    await transport.setDTR(false);
+    await transport.setRTS(false);
+  } catch (e) { /* keep going: WDT reset does not depend on DTR/RTS */ }
+  await loader.writeReg(regs.protect, regs.key);
+  await loader.writeReg(regs.config1, WATCHDOG_TIMEOUT);
+  try {
+    await loader.writeReg(regs.config0, WATCHDOG_CONFIG0);
+    await loader.writeReg(regs.protect, 0);
+  } catch (e) {
+    // The chip may reset and drop the USB link before acknowledging the
+    // final register write; the watchdog is already armed at this point.
+  }
+  await delay(500);
+  return true;
+}
+
+// Fallback for other native USB-Serial/JTAG chips: esptool-js's own
+// UsbJtagSerialReset sequence toggles RTS/DTR around the USB peripheral.
 async function usbJtagSerialReset(transport) {
   await transport.setRTS(false);
   await transport.setDTR(false);
@@ -542,6 +575,7 @@ async function forceRebootAfterFlash(loader, transport, chipName, port) {
     } catch (e) { /* fall back to hardware reset */ }
   }
   if (isUsbJtagPort(port, transport)) {
+    if (await watchdogReset(loader, transport, chipName)) return "watchdog_reset";
     await usbJtagSerialReset(transport);
     return "usb_jtag_reset";
   }
