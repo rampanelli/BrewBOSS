@@ -28,8 +28,9 @@ BrewBOSS is a controller for electric brewing equipment. It manages heaters, pum
 
 **Hardware:** ESP8266 (Wemos), ESP32, ESP32-C3 and **ESP32-C5 Mini V1.0**. 100% compatible with BrewManiac / BrewUNO wiring.
 
-### Latest release - v2.2.27l (RC6)
+### Latest release - v2.2.27m (RC7)
 
+- **ESP8266 RAM and import reliability:** static RAM reduced from 46,748 B to 37,912 B (~28 KB free HEAP); recipe import/restore keeps sequential 500 ms blocks and retries transient HTTP 503 (Low memory) responses.
 - **Web Flasher:** merged images for ESP8266 (ESP12E), ESP32-C3 and ESP32-C5 are available at [rampanelli.github.io/BrewBOSS/flasher](https://rampanelli.github.io/BrewBOSS/flasher/#flash).
 - **Verified persistence:** configuration, backup, recipe and API token writes are verified before the interface reports success; on failure the previous file is preserved and the previous in-memory value is restored.
 - **Thermal safety and autotune:** the over-temperature/sensor-loss gate also runs while paused or stopped; autotune requires a fresh main sensor, no active safety latch and valid target/power limits, and only applies heater output while tuning is valid.
@@ -242,8 +243,9 @@ O BrewBOSS é um controlador para equipamentos de brassagem elétrica. Gerencia 
 
 **Hardware:** ESP8266 (Wemos), ESP32, ESP32-C3 e **ESP32-C5 Mini V1.0**. 100% compatível com a fiação BrewManiac / BrewUNO.
 
-### Última versão - v2.2.27l (RC6)
+### Última versão - v2.2.27m (RC7)
 
+- **RAM e confiabilidade da importação no ESP8266:** RAM estática reduzida de 46.748 B para 37.912 B (~28 KB de HEAP livre); importação/restauração de receitas mantém blocos sequenciais com pausa de 500 ms e repete respostas HTTP 503 transitórias (Low memory).
 - **Web Flasher:** imagens mescladas para ESP8266 (ESP12E), ESP32-C3 e ESP32-C5 em [rampanelli.github.io/BrewBOSS/flasher](https://rampanelli.github.io/BrewBOSS/flasher/#flash).
 - **Persistência verificada:** gravações de configuração, backup, receitas e token da API são conferidas antes de a interface responder sucesso; em falha, o arquivo anterior é preservado e o valor em memória é restaurado.
 - **Segurança térmica e autotune:** o gate de sobre-temperatura/perda de sensor também roda em pausa ou parado; o autotune exige sensor principal fresco, sem latch de segurança e limites válidos de alvo/potência, e só aplica saída enquanto a sintonia é válida.
