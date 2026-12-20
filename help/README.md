@@ -26,7 +26,15 @@ BrewBOSS is a controller for electric brewing equipment. It manages heaters, pum
 - **Safety system** — over-temperature and sensor-loss cut-off.
 - **Online or offline** operation with 20×4 LCD status display.
 
-**Hardware:** ESP8266 (Wemos), ESP32 and ESP32-C3. 100% compatible with BrewManiac / BrewUNO wiring.
+**Hardware:** ESP8266 (Wemos), ESP32, ESP32-C3 and **ESP32-C5 Mini V1.0**. 100% compatible with BrewManiac / BrewUNO wiring.
+
+### Latest release - v2.2.27l (RC6)
+
+- **Web Flasher:** merged images for ESP8266 (ESP12E), ESP32-C3 and ESP32-C5 are available at [rampanelli.github.io/BrewBOSS/flasher](https://rampanelli.github.io/BrewBOSS/flasher/#flash).
+- **Verified persistence:** configuration, backup, recipe and API token writes are verified before the interface reports success; on failure the previous file is preserved and the previous in-memory value is restored.
+- **Thermal safety and autotune:** the over-temperature/sensor-loss gate also runs while paused or stopped; autotune requires a fresh main sensor, no active safety latch and valid target/power limits, and only applies heater output while tuning is valid.
+- **NTP and backup restore:** `/rest/ntpsync` clamps GMT and restarts the full NTP cycle; restoring a backup reloads brew, Wi-Fi, NTP, API token, keypad and GPIO settings and requests a reboot when the GPIO/I2C mapping changes.
+- **Web UI:** save errors in settings, keypad, GPIO, Wi-Fi and NTP now show the controller error message instead of a generic failure.
 
 ### Accessing the System
 
@@ -223,7 +231,15 @@ O BrewBOSS é um controlador para equipamentos de brassagem elétrica. Gerencia 
 - **Sistema de segurança** — corte por sobre‑temperatura e perda de sensor.
 - Funcionamento **online ou offline** com display LCD 20×4.
 
-**Hardware:** ESP8266 (Wemos), ESP32 e ESP32-C3. 100% compatível com a fiação BrewManiac / BrewUNO.
+**Hardware:** ESP8266 (Wemos), ESP32, ESP32-C3 e **ESP32-C5 Mini V1.0**. 100% compatível com a fiação BrewManiac / BrewUNO.
+
+### Última versão - v2.2.27l (RC6)
+
+- **Web Flasher:** imagens mescladas para ESP8266 (ESP12E), ESP32-C3 e ESP32-C5 em [rampanelli.github.io/BrewBOSS/flasher](https://rampanelli.github.io/BrewBOSS/flasher/#flash).
+- **Persistência verificada:** gravações de configuração, backup, receitas e token da API são conferidas antes de a interface responder sucesso; em falha, o arquivo anterior é preservado e o valor em memória é restaurado.
+- **Segurança térmica e autotune:** o gate de sobre-temperatura/perda de sensor também roda em pausa ou parado; o autotune exige sensor principal fresco, sem latch de segurança e limites válidos de alvo/potência, e só aplica saída enquanto a sintonia é válida.
+- **NTP e restauração de backup:** `/rest/ntpsync` limita o GMT e reinicia o ciclo completo do NTP; restaurar backup recarrega brew, Wi-Fi, NTP, token, teclado e GPIO e solicita reboot quando o mapa GPIO/I2C muda.
+- **UI web:** erros de gravação em configurações, teclado, GPIO, Wi-Fi e NTP agora exibem a mensagem de erro do controlador em vez de falha genérica.
 
 ### Acessando o Sistema
 
