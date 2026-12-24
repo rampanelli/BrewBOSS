@@ -6,20 +6,26 @@
 
 ---
 
-## Screenshots / Capturas
+## Screenshots — v2.2.27z / Capturas — v2.2.27z
 
 <table>
   <tr>
-    <td align="center"><img src="images/1.0_main.jpeg" width="210" alt="BrewBOSS dashboard"><br><sub><b>Dashboard</b><br>Gauges, timer &amp; controls · Medidores, timer e controles</sub></td>
-    <td align="center"><img src="images/2.1_mash.jpeg" width="210" alt="BrewBOSS mash editor"><br><sub><b>Mash editor</b><br>Mash steps &amp; flags · Passos e flags da mostura</sub></td>
-    <td align="center"><img src="images/2.2_boil.jpeg" width="210" alt="BrewBOSS boil editor"><br><sub><b>Boil &amp; post-boil</b><br>Timed and temperature additions · Adições por tempo e temperatura</sub></td>
-    <td align="center"><img src="images/3.0_settings.jpeg" width="210" alt="BrewBOSS settings"><br><sub><b>Settings</b><br>PID, powers, sensors &amp; offsets · PID, potências, sensores e offsets</sub></td>
+    <td align="center"><img src="images/1.0_main.jpeg" width="190" alt="BrewBOSS dashboard"><br><sub><b>Dashboard</b><br>Gauges, timer &amp; controls · Medidores, timer e controles</sub></td>
+    <td align="center"><img src="images/1.1_step.jpeg" width="190" alt="BrewBOSS steps history"><br><sub><b>Steps history</b><br>Follow the brew timeline · Acompanhe a linha do tempo</sub></td>
+    <td align="center"><img src="images/2.0_recipes.jpeg" width="190" alt="BrewBOSS recipes"><br><sub><b>Recipes</b><br>Library &amp; import · Biblioteca e importação</sub></td>
+    <td align="center"><img src="images/2.1_mash.jpeg" width="190" alt="BrewBOSS mash editor"><br><sub><b>Mash editor</b><br>Steps &amp; settings · Passos e ajustes</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="images/2.0_recipes.jpeg" width="210" alt="BrewBOSS recipes"><br><sub><b>Recipes</b><br>Library &amp; import · Biblioteca e importação</sub></td>
-    <td align="center"><img src="images/3.1_system.jpeg" width="210" alt="BrewBOSS system"><br><sub><b>System</b><br>Wi-Fi, NTP, backup &amp; OTA · Wi-Fi, NTP, backup e OTA</sub></td>
-    <td align="center"><img src="images/3.2_about.jpeg" width="210" alt="BrewBOSS about"><br><sub><b>About</b><br>Version, hardware &amp; status · Versão, hardware e status</sub></td>
-    <td align="center"><img src="images/4.0_themes.jpeg" width="210" alt="BrewBOSS themes"><br><sub><b>Themes</b><br>14 color schemes (Mode) · 14 esquemas de cor (Mode)</sub></td>
+    <td align="center"><img src="images/2.1_mash_steps.jpeg" width="190" alt="BrewBOSS mash steps"><br><sub><b>Mash steps</b><br>Ready-to-brew profile · Perfil pronto para brassar</sub></td>
+    <td align="center"><img src="images/2.2_boil.jpeg" width="190" alt="BrewBOSS boil editor"><br><sub><b>Boil &amp; post-boil</b><br>Timed &amp; temperature additions · Adições por tempo e temperatura</sub></td>
+    <td align="center"><img src="images/2.2_boil_steps.jpeg" width="190" alt="BrewBOSS boil steps"><br><sub><b>Boil steps</b><br>BOIL, POST BOIL &amp; COOLING · Passos BOIL, POST BOIL e COOLING</sub></td>
+    <td align="center"><img src="images/3.0_settings.jpeg" width="190" alt="BrewBOSS settings"><br><sub><b>Settings</b><br>Tune to your equipment · Ajuste ao seu equipamento</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="images/3.1_system.jpeg" width="190" alt="BrewBOSS system"><br><sub><b>System</b><br>Connectivity, security &amp; backup · Conectividade, segurança e backup</sub></td>
+    <td align="center"><img src="images/3.2_about.jpeg" width="190" alt="BrewBOSS about"><br><sub><b>About</b><br>Version &amp; status · Versão e status</sub></td>
+    <td align="center"><img src="images/4.0_themes.jpeg" width="190" alt="BrewBOSS themes"><br><sub><b>Color themes</b><br>14 schemes (Mode) · 14 esquemas de cor (Mode)</sub></td>
+    <td align="center"><img src="images/4.1_menu.jpeg" width="190" alt="BrewBOSS menu"><br><sub><b>Menu</b><br>Everything within reach · Tudo ao alcance</sub></td>
   </tr>
 </table>
 
@@ -47,24 +53,23 @@ BrewBOSS is a controller for electric brewing equipment. It manages heaters, pum
 
 **Hardware:** ESP8266 (Wemos), ESP32, ESP32-C3 and **ESP32-C5 Mini V1.0**. 100% compatible with BrewManiac / BrewUNO wiring.
 
-### Key characteristics
+### Why brewers trust BrewBOSS
 
-| Area | What BrewBOSS delivers |
+| What you get | How it feels on brew day |
 |------|------------------------|
-| **Controllers** | One firmware for ESP8266 (Wemos D1 Mini), ESP32 WROOM-32, ESP32-C3 Super Mini and ESP32-C5 MINI V1.0. |
-| **Thermal control** | PID with anti-windup on mash, 0–100% PWM on mash/sparge/boil heaters, fixed power on boil, HALF-POWER (50%) on post-boil and Ziegler–Nichols autotune with a safety gate. |
-| **Sensors &amp; safety** | DS18B20 1-Wire non-blocking conversion (850 ms margin), per-probe offsets, cut-off on over-temperature or sensor loss and warning after 3 failed reads. |
-| **Recipes** | BeerXML / BeerSmith / Brewfather import; multi-step mash, timed boil hop additions, temperature-triggered post-boil additions and final COOLING. |
-| **Recovery &amp; data** | LittleFS persistence (every 120 s and on transitions), RESUME after power loss, verified backup/import/export, rotating `events.log` and `templog.csv`. |
-| **Connectivity &amp; security** | Wi-Fi AP/STA/MIXED (Wi-Fi 6 dual-band on ESP32-C5), NTP, REST API fail-closed with `X-Auth-Token`, remembered UI login and protected firmware/filesystem OTA. |
+| **Stable by design** | A carefully crafted system built to run smoothly and consistently from the first minute of the mash to the final cool-down. |
+| **Thermal safety** | Smart protection watches over your temperature and heaters, acting quickly to keep your brew and equipment safe when something unexpected happens. |
+| **Easy recovery** | Power cut mid-brew? BrewBOSS remembers where it was and picks up right where it stopped — no rework, no stress. |
+| **Precise control** | Smooth, automatic temperature adjustments keep each step right on target with minimal effort. |
+| **Recipes your way** | Organize, edit and import recipes from BeerXML, BeerSmith or Brewfather — mash, boil and post-boil all ready to go. |
+| **Always yours** | Web interface in any browser, full LCD and button control even offline, protected access, backup/restore and easy updates. |
 
 ### Latest release — v2.2.27z1 (RC10)
 
-- **Web Flasher &amp; binaries:** merged full-flash images and separate firmware/filesystem binaries for ESP8266 (ESP12E), ESP32-C3 and ESP32-C5 are published for **2.2.27z1 (RC10)** at [rampanelli.github.io/BrewBOSS/flasher](https://rampanelli.github.io/BrewBOSS/flasher/#flash).
-- **OneWire diagnostics (2.2.27z1):** with `dbg=true`, aggregated `SENSOR_ERR` events (`att/fail/retry/st`) in `events.log` / `templog.csv` plus `[SENSOR]` serial lines for per-attempt errors, retries, loss and recovery; LCD messages untouched.
-- **OneWire hardening (2.2.27z):** 3 attempts per probe per conversion, saturating fail counter (40), `-999` kept during full loss and recovery confirmed after 4 valid CRC rounds; 850 ms non-blocking conversion preserved.
-- **Pump &amp; sparge (2.2.27y):** sparge heater forced off during boil/post-boil, continuous pump during the MASH ramp (manual override preserved), and SPARGE PWM hysteresis (0.5 °C) with a 2 s sensor grace.
-- **Post-boil &amp; UI (2.2.27s–w):** PWM-/PWM+ on BOIL/POSTBOIL, HALF-POWER 50% cap, per-step PUMP ON, immediate POSTBOIL steep, TIMER `COOLING` label, BOIL TIME limit and sorted boil list.
+- **New release available:** v2.2.27z1 (RC10) is published for ESP8266 (ESP12E), ESP32-C3 and ESP32-C5 — flash it directly from the [Web Flasher](https://rampanelli.github.io/BrewBOSS/flasher/#flash).
+- **Even more reliable readings:** temperature monitoring is more consistent and trustworthy throughout the brew day.
+- **Safer boil and post-boil:** refined control of the boil, post-boil and pump behavior for a calmer, more predictable brew.
+- **Steadier, more dependable:** every release focuses on stability, protection and peace of mind so you can concentrate on the beer.
 
 ### ESP32-C5 Mini V1.0 (v2.2.26a)
 
@@ -272,24 +277,23 @@ O BrewBOSS é um controlador para equipamentos de brassagem elétrica. Gerencia 
 
 **Hardware:** ESP8266 (Wemos), ESP32, ESP32-C3 e **ESP32-C5 Mini V1.0**. 100% compatível com a fiação BrewManiac / BrewUNO.
 
-### Características principais
+### Por que os cervejeiros confiam no BrewBOSS
 
-| Área | O que o BrewBOSS entrega |
-|------|--------------------------|
-| **Controladores** | Um firmware para ESP8266 (Wemos D1 Mini), ESP32 WROOM-32, ESP32-C3 Super Mini e ESP32-C5 MINI V1.0. |
-| **Controle térmico** | PID com anti-windup na mostura, PWM 0–100% nos aquecedores de mostura/sparge/fervura, potência fixa na fervura, HALF-POWER (50%) no pós-fervura e autotune Ziegler–Nichols com gate de segurança. |
-| **Sensores e segurança** | DS18B20 1-Wire em conversão não bloqueante (margem de 850 ms), offsets por sonda, corte por sobretemperatura ou perda de sensor e aviso após 3 leituras com falha. |
-| **Receitas** | Importação BeerXML / BeerSmith / Brewfather; mostura com múltiplos passos, adições de lúpulo cronometradas na fervura, adições por temperatura no pós-fervura e COOLING final. |
-| **Recuperação e dados** | Persistência em LittleFS (a cada 120 s e nas transições), RESUME após queda de energia, backup/import/export verificado, rotação de `events.log` e `templog.csv`. |
-| **Conectividade e segurança** | Wi-Fi AP/STA/MIXED (Wi-Fi 6 dual-band no ESP32-C5), NTP, REST API fail-closed com `X-Auth-Token`, login lembrado na UI e OTA de firmware/filesystem protegido. |
+| O que você recebe | Como é no dia da brassagem |
+|------|------------------------|
+| **Estabilidade por essência** | Um sistema cuidado nos detalhes, feito para rodar com suavidade e consistência do primeiro minuto da mostura ao resfriamento final. |
+| **Segurança térmica** | Proteções inteligentes acompanham a temperatura e os aquecedores, agindo rápido para manter sua brassagem e seu equipamento seguros diante de qualquer imprevisto. |
+| **Recuperação sem complicação** | Faltou energia no meio da brassagem? O BrewBOSS lembra onde estava e retoma exatamente de onde parou — sem retrabalho e sem estresse. |
+| **Precisão que você sente** | Ajustes automáticos e suaves de temperatura mantêm cada etapa no ponto certo com o mínimo de esforço. |
+| **Receitas do seu jeito** | Organize, edite e importe receitas de BeerXML, BeerSmith ou Brewfather — mostura, fervura e pós-fervura prontas para o seu dia. |
+| **Sempre ao seu alcance** | Interface web em qualquer navegador, operação completa pelo LCD e botões mesmo sem internet, acesso protegido, backup/restauração e atualizações fáceis. |
 
 ### Última versão — v2.2.27z1 (RC10)
 
-- **Web Flasher e binários:** imagens mescladas (gravação completa) e partes separadas de firmware/filesystem para ESP8266 (ESP12E), ESP32-C3 e ESP32-C5 publicadas para a **2.2.27z1 (RC10)** em [rampanelli.github.io/BrewBOSS/flasher](https://rampanelli.github.io/BrewBOSS/flasher/#flash).
-- **Diagnóstico OneWire (2.2.27z1):** com `dbg=true`, eventos agregados `SENSOR_ERR` (`att/fail/retry/st`) em `events.log` / `templog.csv` e linhas `[SENSOR]` na serial para erros por tentativa, retries, perda e recuperação; mensagens do LCD preservadas.
-- **Endurecimento OneWire (2.2.27z):** até 3 tentativas por sonda na mesma conversão, contador saturante (40), `-999` mantido durante toda a perda e recuperação confirmada só após 4 rodadas CRC-OK; conversão não bloqueante de 850 ms preservada.
-- **Bomba e SPARGE (2.2.27y):** aquecedor do SPARGE forçado OFF durante fervura/pós-fervura, bomba contínua na rampa de mostura (override manual preservado) e histerese de 0,5 °C no PWM do SPARGE com graça de 2 s no sensor.
-- **Pós-fervura e UI (2.2.27s–w):** PWM-/PWM+ em BOIL/POSTBOIL, teto HALF-POWER 50%, PUMP ON por passo, steep imediato no POSTBOIL, rótulo `COOLING` no TIMER, limite de BOIL TIME e lista de fervura ordenada.
+- **Nova versão disponível:** a v2.2.27z1 (RC10) está publicada para ESP8266 (ESP12E), ESP32-C3 e ESP32-C5 — grave direto pelo [Web Flasher](https://rampanelli.github.io/BrewBOSS/flasher/#flash).
+- **Leituras ainda mais confiáveis:** o acompanhamento de temperatura ficou mais consistente e seguro durante toda a brassagem.
+- **Fervura e pós-fervura mais seguras:** controle refinado da fervura, do pós-fervura e do comportamento da bomba para um processo mais calmo e previsível.
+- **Mais estabilidade e tranquilidade:** cada versão foca em estabilidade, proteção e paz de espírito para você se concentrar na cerveja.
 
 ### Acessando o Sistema
 
@@ -459,14 +463,6 @@ esptool.py --chip esp32c3 --port COMx --baud 460800 write_flash 0x290000 BrewBOS
 ### Pinout Reference
 
 The pin mappings below are published hoping the community designs **dedicated PCBs** — especially for the **ESP32-C3 Super Mini** and other ESP32 boards offering **more memory, faster processing and extra I/O** than the classic ESP8266.
-
-<table>
-  <tr>
-    <td align="center"><img src="images/esp12e_wemos_example.jpeg" width="300" alt="ESP8266 Wemos D1 Mini wiring example"><br><sub>ESP8266 / Wemos D1 Mini — example wiring</sub></td>
-    <td align="center"><img src="images/esp32c3_mini_pinout.jpeg" width="300" alt="ESP32-C3 Super Mini pinout"><br><sub>ESP32-C3 Super Mini — pinout</sub></td>
-    <td align="center"><img src="images/esp32c5_mini_pinout.png" width="300" alt="ESP32-C5 MINI V1.0 pinout"><br><sub>ESP32-C5 MINI V1.0 — pinout</sub></td>
-  </tr>
-</table>
 
 **ESP32-C3 Super Mini** (GPIO4&#8594;GPIO0 on pins 4-8):
 

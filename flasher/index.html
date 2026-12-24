@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2.2.27z1">
+<link rel="stylesheet" href="style.css?v=2.2.27z1b">
 </head>
 <body>
 
@@ -28,8 +28,7 @@
   <div class="nav-links">
     <a href="#recursos" data-i18n="nav.features">Recursos</a>
     <a href="#inovacao" data-i18n="nav.innovation">Inovação</a>
-    <a href="#galeria" data-i18n="nav.gallery">Galeria</a>
-    <a href="#ficha" data-i18n="nav.specs">Ficha técnica</a>
+    <a href="#ficha" data-i18n="nav.specs">Confiabilidade</a>
     <a href="#como" data-i18n="nav.how">Como funciona</a>
     <a href="#flash" class="nav-cta" data-i18n="nav.flash">Web Flasher</a>
     <button id="langBtn" class="lang-btn" type="button">EN</button>
@@ -39,7 +38,7 @@
 <header class="hero">
   <span class="pill"><span class="dot"></span><span data-i18n="hero.pill">Web Flasher oficial</span></span>
   <h1><span data-i18n="hero.title1">Sua brassagem.</span><br><span class="grad" data-i18n="hero.title2">No comando absoluto.</span></h1>
-  <p class="lede" data-i18n="hero.sub">BrewBOSS é um controlador de brassagem de precisão que roda em ESP8266, ESP32-C3 e ESP32-C5 — com PID inteligente, sensores DS18B20, receitas profissionais e uma interface web embutida no próprio firmware.</p>
+  <p class="lede" data-i18n="hero.sub">BrewBOSS é um controlador de brassagem de precisão que roda em ESP8266, ESP32-C3 e ESP32-C5 — com controle inteligente de temperatura, leitura precisa dos sensores, receitas profissionais e uma interface web já integrada.</p>
 
   <div class="hero-actions">
     <a href="#flash" class="btn btn-primary">
@@ -76,136 +75,78 @@
   <div class="grid-feat">
     <article class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3c3 3 4 5 4 8a4 4 0 0 1-8 0c0-3 1-5 4-8z"/><path d="M8 17h8M9 20h6"/></svg></div>
-      <h3 data-i18n="feat1.t">PID inteligente</h3>
-      <p data-i18n="feat1.d">Mantém a temperatura alvo com precisão, ajustando a potência do aquecedor em tempo real durante mostura e fervura.</p>
+      <h3 data-i18n="feat1.t">Controle inteligente de temperatura</h3>
+      <p data-i18n="feat1.d">Mantém cada etapa na temperatura certa com ajustes automáticos e suaves — mais estabilidade na mostura e na fervura.</p>
     </article>
     <article class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/><path d="M8 8h6M8 12h8"/></svg></div>
       <h3 data-i18n="feat2.t">Receitas profissionais</h3>
-      <p data-i18n="feat2.d">Importa BeerXML, Brewfather e BeerSmith. Passos de mostura, fervura e adições de lúpulo organizados e editáveis.</p>
+      <p data-i18n="feat2.d">Importa BeerXML, Brewfather e BeerSmith. Passos de mostura, fervura e adições de lúpulo organizados e fáceis de editar.</p>
     </article>
     <article class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v20M12 6c-3 0-3 2-6 2M12 12c-3 0-3 2-6 2M12 18c-3 0-3 2-6 2M12 6c3 0 3 2 6 2M12 12c3 0 3 2 6 2M12 18c3 0 3 2 6 2"/></svg></div>
-      <h3 data-i18n="feat3.t">Sensores DS18B20</h3>
-      <p data-i18n="feat3.d">Múltiplos sensores de temperatura com endereçamento automático e calibração por offset — mostura, água e fervura.</p>
+      <h3 data-i18n="feat3.t">Leitura precisa de temperatura</h3>
+      <p data-i18n="feat3.d">Acompanhe mostura, água de lavagem e fervura com leituras consistentes e confiáveis em cada etapa.</p>
     </article>
     <article class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-      <h3 data-i18n="feat4.t">Interface web embutida</h3>
-      <p data-i18n="feat4.d">Painel completo dentro do firmware. Controle por WiFi, receitas, logs e configurações — sem instalar nada.</p>
+      <h3 data-i18n="feat4.t">Interface web integrada</h3>
+      <p data-i18n="feat4.d">Painel completo pronto para abrir no navegador. Controle por Wi-Fi, receitas, registros e configurações — sem instalar nada.</p>
     </article>
     <article class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg></div>
       <h3 data-i18n="feat5.t">Atuadores e alarmes</h3>
-      <p data-i18n="feat5.d">Aquecedor com controle de potência, bomba de recirculação, buzzer e botões de PAUSE, RESUME e SKIP na palma da mão.</p>
+      <p data-i18n="feat5.d">Aquecedores com controle suave de potência, bomba de recirculação, buzzer e botões de PAUSE, RESUME e SKIP na palma da mão.</p>
     </article>
     <article class="card">
       <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 12a8 8 0 1 1-8-8"/><path d="M20 4v5h-5"/></svg></div>
       <h3 data-i18n="feat6.t">Recuperação inteligente</h3>
-      <p data-i18n="feat6.d">Se a energia cair no meio da brassagem, o BrewBOSS retoma o passo exato onde parou. Seus dados sobrevivem a quedas.</p>
+      <p data-i18n="feat6.d">Se a energia cair no meio da brassagem, o BrewBOSS retoma exatamente onde parou. Seus dados sobrevivem a quedas.</p>
     </article>
   </div>
 </section>
 
 <section class="wrap alt" id="inovacao">
   <div class="sec-head">
-    <span class="kicker" data-i18n="inno.kicker">Engenharia</span>
-    <h2 data-i18n="inno.title">Um firmware de laboratório, feito artesanalmente.</h2>
-    <p data-i18n="inno.sub">Arquitetura em camadas, código enxuto e um detalhe raro: otimização obsessiva de memória e estabilidade.</p>
+    <span class="kicker" data-i18n="inno.kicker">Confiabilidade</span>
+    <h2 data-i18n="inno.title">Tecnologia de laboratório, feita com cuidado artesanal.</h2>
+    <p data-i18n="inno.sub">Cuidado obsessivo com desempenho, estabilidade e confiabilidade — para você só se preocupar com a brassagem.</p>
   </div>
 
   <div class="grid-inno">
     <article class="card big">
       <div class="num">01</div>
       <h3 data-i18n="in1.t">Multi-plataforma de verdade</h3>
-      <p data-i18n="in1.d">Um único código, quatro alvos. ESP8266, ESP32, ESP32-C3 e o novíssimo ESP32-C5 — com pinos e periféricos isolados por camada, cada um no seu hardware.</p>
+      <p data-i18n="in1.d">Um único sistema, quatro controladores. ESP8266, ESP32, ESP32-C3 e o novo ESP32-C5 — a mesma experiência estável e confiável em cada placa.</p>
     </article>
     <article class="card big">
       <div class="num">02</div>
-      <h3 data-i18n="in2.t">Memória sob vigilância</h3>
-      <p data-i18n="in2.d">Semanas rodando sem vazamentos. Heap monitorado a cada ciclo, logs de eventos em LittleFS e retomada segura mesmo após crash.</p>
+      <h3 data-i18n="in2.t">Estabilidade sob controle</h3>
+      <p data-i18n="in2.d">Semanas de operação contínua com desempenho consistente. O sistema cuida de si para você, mantendo a brassagem estável e retomando com segurança mesmo depois de uma queda de energia.</p>
     </article>
     <article class="card big">
       <div class="num">03</div>
-      <h3 data-i18n="in3.t">Web no chip</h3>
-      <p data-i18n="in3.d">A interface completa vive comprimida dentro do firmware. É por isso que você vai gravá-la agora em um único arquivo.</p>
+      <h3 data-i18n="in3.t">Tudo integrado, sem instalação</h3>
+      <p data-i18n="in3.d">A interface completa já vem com o controlador. Por isso você pode gravá-la agora em um único passo, direto do navegador.</p>
     </article>
-  </div>
-</section>
-
-<section class="wrap" id="galeria">
-  <div class="sec-head">
-    <span class="kicker" data-i18n="gal.kicker">Por dentro</span>
-    <h2 data-i18n="gal.title">Telas reais do BrewBOSS.</h2>
-    <p data-i18n="gal.sub">Interface embutida no firmware, atualizada a cada versão — e a pinagem de cada controlador.</p>
-  </div>
-  <div class="gallery-grid">
-    <figure class="shot">
-      <div class="shot-frame"><img loading="lazy" src="../images/1.0_main.jpeg" alt="BrewBOSS dashboard"></div>
-      <figcaption><b data-i18n="gal.1t">Dashboard</b><span data-i18n="gal.1d">Medidores de temperatura e PWM, timer, botões de controle e histórico de passos ao vivo.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="shot-frame"><img loading="lazy" src="../images/2.0_recipes.jpeg" alt="BrewBOSS recipes"></div>
-      <figcaption><b data-i18n="gal.2t">Receitas</b><span data-i18n="gal.2d">Biblioteca de receitas com busca, carga, edição, cópia e importação BeerXML / Brewfather / BeerSmith.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="shot-frame"><img loading="lazy" src="../images/2.1_mash.jpeg" alt="BrewBOSS mash editor"></div>
-      <figcaption><b data-i18n="gal.3t">Mostura</b><span data-i18n="gal.3d">Passos de mostura com temperatura, tempo e flags de bomba, aquecimento e potência total — com editor em linha.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="shot-frame"><img loading="lazy" src="../images/2.2_boil.jpeg" alt="BrewBOSS boil and post-boil editor"></div>
-      <figcaption><b data-i18n="gal.4t">Fervura e pós-fervura</b><span data-i18n="gal.4d">Adições cronometradas, steep por temperatura, HALF-POWER e COOLING no mesmo editor.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="shot-frame"><img loading="lazy" src="../images/3.0_settings.jpeg" alt="BrewBOSS settings"></div>
-      <figcaption><b data-i18n="gal.5t">Configurações</b><span data-i18n="gal.5d">PID, potências, temperaturas, sensores e offsets — com autotune integrado.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="shot-frame"><img loading="lazy" src="../images/3.1_system.jpeg" alt="BrewBOSS system"></div>
-      <figcaption><b data-i18n="gal.6t">Sistema</b><span data-i18n="gal.6d">Wi-Fi, segurança fail-closed, NTP, backup/importação e atualização OTA.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="shot-frame"><img loading="lazy" src="../images/3.2_about.jpeg" alt="BrewBOSS about"></div>
-      <figcaption><b data-i18n="gal.7t">Sobre</b><span data-i18n="gal.7d">Versão, plataforma, memória livre, rede e status do NTP.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="shot-frame"><img loading="lazy" src="../images/4.0_themes.jpeg" alt="BrewBOSS themes"></div>
-      <figcaption><b data-i18n="gal.8t">Temas</b><span data-i18n="gal.8d">14 esquemas de cor — alterne com um toque em Mode.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="shot-frame"><img loading="lazy" src="../images/4.1_menu.jpeg" alt="BrewBOSS side menu"></div>
-      <figcaption><b data-i18n="gal.9t">Menu lateral</b><span data-i18n="gal.9d">Navegação entre Dashboard, Recipes, Setup, Mode e About.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="shot-frame"><img loading="lazy" src="../images/esp12e_wemos_example.jpeg" alt="ESP8266 Wemos D1 Mini wiring example"></div>
-      <figcaption><b data-i18n="gal.10t">ESP8266 / Wemos D1 Mini</b><span data-i18n="gal.10d">Exemplo de ligação do Wemos D1 Mini com aquecedores, bomba, buzzer e display.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="shot-frame"><img loading="lazy" src="../images/esp32c3_mini_pinout.jpeg" alt="ESP32-C3 Super Mini pinout"></div>
-      <figcaption><b data-i18n="gal.11t">Pinagem ESP32-C3</b><span data-i18n="gal.11d">Mapa de pinos da Super Mini — keypad direto, LCD I²C, três aquecedores e OneWire.</span></figcaption>
-    </figure>
-    <figure class="shot">
-      <div class="shot-frame"><img loading="lazy" src="../images/esp32c5_mini_pinout.png" alt="ESP32-C5 MINI V1.0 pinout"></div>
-      <figcaption><b data-i18n="gal.12t">Pinagem ESP32-C5</b><span data-i18n="gal.12d">Mapa de pinos do ESP32-C5 MINI V1.0 com Wi-Fi 6 dual-band e Bluetooth 5.</span></figcaption>
-    </figure>
   </div>
 </section>
 
 <section class="wrap" id="ficha">
   <div class="sec-head">
-    <span class="kicker" data-i18n="spec.kicker">Ficha técnica</span>
-    <h2 data-i18n="spec.title">Tudo o que importa, em uma ficha.</h2>
-    <p data-i18n="spec.sub">Características do firmware atual (v2.2.27z1) — o mesmo núcleo nos quatro controladores.</p>
+    <span class="kicker" data-i18n="spec.kicker">Confiabilidade</span>
+    <h2 data-i18n="spec.title">Pensado para a sua brassagem nunca parar.</h2>
+    <p data-i18n="spec.sub">Mais que recursos: uma experiência estável, segura e previsível do primeiro ao último minuto.</p>
   </div>
   <div class="spec-grid">
-    <article class="spec-card"><span class="spec-k" data-i18n="spec1.k">Controladores</span><p data-i18n="spec1.v">4 alvos: ESP8266 (Wemos D1 Mini), ESP32 WROOM-32, ESP32-C3 Super Mini e ESP32-C5 MINI V1.0.</p></article>
-    <article class="spec-card"><span class="spec-k" data-i18n="spec2.k">Controle térmico</span><p data-i18n="spec2.v">PID com anti-windup na mostura, PWM 0–100% nos três aquecedores, potência fixa na fervura, HALF-POWER (50%) no pós-fervura e autotune Ziegler–Nichols com gate de segurança.</p></article>
-    <article class="spec-card"><span class="spec-k" data-i18n="spec3.k">Sensores e segurança</span><p data-i18n="spec3.v">DS18B20 OneWire não bloqueante (conversão de 850 ms), offset por sonda e corte por sobretemperatura ou perda de sensor; aviso após 3 leituras com falha.</p></article>
-    <article class="spec-card"><span class="spec-k" data-i18n="spec4.k">Receitas</span><p data-i18n="spec4.v">BeerXML, BeerSmith e Brewfather; mostura com múltiplos passos, fervura com adições cronometradas, pós-fervura por temperatura e COOLING final.</p></article>
-    <article class="spec-card"><span class="spec-k" data-i18n="spec5.k">Recuperação de energia</span><p data-i18n="spec5.v">Estado salvo em LittleFS a cada 120 s e nas transições; após uma queda, RESUME preserva fase, passo e contagem (count-up reconstruído via NTP).</p></article>
-    <article class="spec-card"><span class="spec-k" data-i18n="spec6.k">Conectividade</span><p data-i18n="spec6.v">Wi-Fi AP/STA/MIXED (dual-band Wi-Fi 6 no ESP32-C5), reconexão com backoff, NTP e REST API.</p></article>
-    <article class="spec-card"><span class="spec-k" data-i18n="spec7.k">Segurança</span><p data-i18n="spec7.v">API fail-closed com token X-Auth-Token, login lembrado na UI com Logout, OTA de firmware e filesystem protegido e setup inicial somente pelo AP do controlador.</p></article>
-    <article class="spec-card"><span class="spec-k" data-i18n="spec8.k">Firmware e logs</span><p data-i18n="spec8.v">Web UI única comprimida em PROGMEM, LittleFS com backup/import/export, events.log (96 KB) e templog.csv (256 KB) com rotação e diagnóstico OneWire.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec1.k">Estabilidade em primeiro lugar</span><p data-i18n="spec1.v">O BrewBOSS foi desenhado para rodar com suavidade e consistência durante toda a brassagem, sem travamentos nem surpresas.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec2.k">Segurança térmica</span><p data-i18n="spec2.v">Proteções automáticas acompanham a temperatura o tempo todo e agem rápido para proteger sua brassagem e seu equipamento.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec3.k">Retomada sem complicação</span><p data-i18n="spec3.v">Se a energia cair no meio do processo, o BrewBOSS guarda o progresso e retoma exatamente de onde parou, sem retrabalho.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec4.k">Precisão que você sente</span><p data-i18n="spec4.v">Controle automático e estável de temperatura mantém cada etapa no ponto certo, com ajustes suaves e resposta consistente.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec5.k">Receitas do seu jeito</span><p data-i18n="spec5.v">Organize, edite e importe receitas de BeerXML, BeerSmith ou Brewfather — mostura, fervura e pós-fervura prontas para o seu dia de brassagem.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec6.k">Sempre ao seu lado</span><p data-i18n="spec6.v">Interface web integrada, operação completa pelo LCD e botões mesmo sem internet, e atualização fácil pelo navegador.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec7.k">Seus dados protegidos</span><p data-i18n="spec7.v">Acesso protegido por senha, backup e restauração das configurações e receitas em um clique, com total tranquilidade.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec8.k">Feito para durar</span><p data-i18n="spec8.v">Rotina contínua de testes, melhorias constantes e um sistema pensado para funcionar com confiança na bancada e no campo.</p></article>
   </div>
 </section>
 
@@ -228,7 +169,7 @@
     <li>
       <span class="step-n">3</span>
       <h3 data-i18n="s3.t">Clique e grave</h3>
-      <p data-i18n="s3.d">A página detecta o chip, baixa o firmware do GitHub e grava direto no seu controlador.</p>
+      <p data-i18n="s3.d">A página identifica o controlador, busca o sistema no GitHub e grava direto no seu dispositivo.</p>
     </li>
   </ol>
 </section>
@@ -238,8 +179,8 @@
   <div class="flash-box">
     <div class="sec-head">
       <span class="kicker grad-kicker" data-i18n="fl.kicker">Web Flasher</span>
-      <h2 data-i18n="fl.title">Grave o firmware direto no seu controlador.</h2>
-      <p data-i18n="fl.sub">Tudo acontece no seu navegador — o firmware vem daqui do GitHub e vai para o chip pela porta USB. Nada de arquivos, nada de drivers.</p>
+      <h2 data-i18n="fl.title">Grave o sistema direto no seu controlador.</h2>
+      <p data-i18n="fl.sub">Tudo acontece no seu navegador — o sistema vem do GitHub e vai para o controlador pela porta USB. Nada de arquivos, nada de drivers.</p>
     </div>
 
     <div class="flash-body">
@@ -253,11 +194,11 @@
           <div class="mode-options">
             <label class="mode-opt">
               <input type="radio" name="flashMode" value="full">
-              <span data-i18n="fl.modeFull">Completo (firmware + filesystem)</span>
+              <span data-i18n="fl.modeFull">Completo (sistema + dados)</span>
             </label>
             <label class="mode-opt">
               <input type="radio" name="flashMode" value="fw">
-              <span data-i18n="fl.modeFw">Somente firmware (preservar dados)</span>
+              <span data-i18n="fl.modeFw">Somente sistema (preservar dados)</span>
             </label>
           </div>
           <p id="modeAlert" class="mode-alert" hidden></p>
@@ -327,6 +268,6 @@
   </div>
 </div>
 
-<script type="module" src="app.js?v=2.2.27z1"></script>
+<script type="module" src="app.js?v=2.2.27z1b"></script>
 </body>
 </html>
