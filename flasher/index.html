@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2.2.27z1">
 </head>
 <body>
 
@@ -28,6 +28,8 @@
   <div class="nav-links">
     <a href="#recursos" data-i18n="nav.features">Recursos</a>
     <a href="#inovacao" data-i18n="nav.innovation">Inovação</a>
+    <a href="#galeria" data-i18n="nav.gallery">Galeria</a>
+    <a href="#ficha" data-i18n="nav.specs">Ficha técnica</a>
     <a href="#como" data-i18n="nav.how">Como funciona</a>
     <a href="#flash" class="nav-cta" data-i18n="nav.flash">Web Flasher</a>
     <button id="langBtn" class="lang-btn" type="button">EN</button>
@@ -128,6 +130,82 @@
       <h3 data-i18n="in3.t">Web no chip</h3>
       <p data-i18n="in3.d">A interface completa vive comprimida dentro do firmware. É por isso que você vai gravá-la agora em um único arquivo.</p>
     </article>
+  </div>
+</section>
+
+<section class="wrap" id="galeria">
+  <div class="sec-head">
+    <span class="kicker" data-i18n="gal.kicker">Por dentro</span>
+    <h2 data-i18n="gal.title">Telas reais do BrewBOSS.</h2>
+    <p data-i18n="gal.sub">Interface embutida no firmware, atualizada a cada versão — e a pinagem de cada controlador.</p>
+  </div>
+  <div class="gallery-grid">
+    <figure class="shot">
+      <div class="shot-frame"><img loading="lazy" src="../images/1.0_main.jpeg" alt="BrewBOSS dashboard"></div>
+      <figcaption><b data-i18n="gal.1t">Dashboard</b><span data-i18n="gal.1d">Medidores de temperatura e PWM, timer, botões de controle e histórico de passos ao vivo.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-frame"><img loading="lazy" src="../images/2.0_recipes.jpeg" alt="BrewBOSS recipes"></div>
+      <figcaption><b data-i18n="gal.2t">Receitas</b><span data-i18n="gal.2d">Biblioteca de receitas com busca, carga, edição, cópia e importação BeerXML / Brewfather / BeerSmith.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-frame"><img loading="lazy" src="../images/2.1_mash.jpeg" alt="BrewBOSS mash editor"></div>
+      <figcaption><b data-i18n="gal.3t">Mostura</b><span data-i18n="gal.3d">Passos de mostura com temperatura, tempo e flags de bomba, aquecimento e potência total — com editor em linha.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-frame"><img loading="lazy" src="../images/2.2_boil.jpeg" alt="BrewBOSS boil and post-boil editor"></div>
+      <figcaption><b data-i18n="gal.4t">Fervura e pós-fervura</b><span data-i18n="gal.4d">Adições cronometradas, steep por temperatura, HALF-POWER e COOLING no mesmo editor.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-frame"><img loading="lazy" src="../images/3.0_settings.jpeg" alt="BrewBOSS settings"></div>
+      <figcaption><b data-i18n="gal.5t">Configurações</b><span data-i18n="gal.5d">PID, potências, temperaturas, sensores e offsets — com autotune integrado.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-frame"><img loading="lazy" src="../images/3.1_system.jpeg" alt="BrewBOSS system"></div>
+      <figcaption><b data-i18n="gal.6t">Sistema</b><span data-i18n="gal.6d">Wi-Fi, segurança fail-closed, NTP, backup/importação e atualização OTA.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-frame"><img loading="lazy" src="../images/3.2_about.jpeg" alt="BrewBOSS about"></div>
+      <figcaption><b data-i18n="gal.7t">Sobre</b><span data-i18n="gal.7d">Versão, plataforma, memória livre, rede e status do NTP.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-frame"><img loading="lazy" src="../images/4.0_themes.jpeg" alt="BrewBOSS themes"></div>
+      <figcaption><b data-i18n="gal.8t">Temas</b><span data-i18n="gal.8d">14 esquemas de cor — alterne com um toque em Mode.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-frame"><img loading="lazy" src="../images/4.1_menu.jpeg" alt="BrewBOSS side menu"></div>
+      <figcaption><b data-i18n="gal.9t">Menu lateral</b><span data-i18n="gal.9d">Navegação entre Dashboard, Recipes, Setup, Mode e About.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-frame"><img loading="lazy" src="../images/esp12e_wemos_example.jpeg" alt="ESP8266 Wemos D1 Mini wiring example"></div>
+      <figcaption><b data-i18n="gal.10t">ESP8266 / Wemos D1 Mini</b><span data-i18n="gal.10d">Exemplo de ligação do Wemos D1 Mini com aquecedores, bomba, buzzer e display.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-frame"><img loading="lazy" src="../images/esp32c3_mini_pinout.jpeg" alt="ESP32-C3 Super Mini pinout"></div>
+      <figcaption><b data-i18n="gal.11t">Pinagem ESP32-C3</b><span data-i18n="gal.11d">Mapa de pinos da Super Mini — keypad direto, LCD I²C, três aquecedores e OneWire.</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="shot-frame"><img loading="lazy" src="../images/esp32c5_mini_pinout.png" alt="ESP32-C5 MINI V1.0 pinout"></div>
+      <figcaption><b data-i18n="gal.12t">Pinagem ESP32-C5</b><span data-i18n="gal.12d">Mapa de pinos do ESP32-C5 MINI V1.0 com Wi-Fi 6 dual-band e Bluetooth 5.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap" id="ficha">
+  <div class="sec-head">
+    <span class="kicker" data-i18n="spec.kicker">Ficha técnica</span>
+    <h2 data-i18n="spec.title">Tudo o que importa, em uma ficha.</h2>
+    <p data-i18n="spec.sub">Características do firmware atual (v2.2.27z1) — o mesmo núcleo nos quatro controladores.</p>
+  </div>
+  <div class="spec-grid">
+    <article class="spec-card"><span class="spec-k" data-i18n="spec1.k">Controladores</span><p data-i18n="spec1.v">4 alvos: ESP8266 (Wemos D1 Mini), ESP32 WROOM-32, ESP32-C3 Super Mini e ESP32-C5 MINI V1.0.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec2.k">Controle térmico</span><p data-i18n="spec2.v">PID com anti-windup na mostura, PWM 0–100% nos três aquecedores, potência fixa na fervura, HALF-POWER (50%) no pós-fervura e autotune Ziegler–Nichols com gate de segurança.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec3.k">Sensores e segurança</span><p data-i18n="spec3.v">DS18B20 OneWire não bloqueante (conversão de 850 ms), offset por sonda e corte por sobretemperatura ou perda de sensor; aviso após 3 leituras com falha.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec4.k">Receitas</span><p data-i18n="spec4.v">BeerXML, BeerSmith e Brewfather; mostura com múltiplos passos, fervura com adições cronometradas, pós-fervura por temperatura e COOLING final.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec5.k">Recuperação de energia</span><p data-i18n="spec5.v">Estado salvo em LittleFS a cada 120 s e nas transições; após uma queda, RESUME preserva fase, passo e contagem (count-up reconstruído via NTP).</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec6.k">Conectividade</span><p data-i18n="spec6.v">Wi-Fi AP/STA/MIXED (dual-band Wi-Fi 6 no ESP32-C5), reconexão com backoff, NTP e REST API.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec7.k">Segurança</span><p data-i18n="spec7.v">API fail-closed com token X-Auth-Token, login lembrado na UI com Logout, OTA de firmware e filesystem protegido e setup inicial somente pelo AP do controlador.</p></article>
+    <article class="spec-card"><span class="spec-k" data-i18n="spec8.k">Firmware e logs</span><p data-i18n="spec8.v">Web UI única comprimida em PROGMEM, LittleFS com backup/import/export, events.log (96 KB) e templog.csv (256 KB) com rotação e diagnóstico OneWire.</p></article>
   </div>
 </section>
 
@@ -249,6 +327,6 @@
   </div>
 </div>
 
-<script type="module" src="app.js?v=2.2.27m"></script>
+<script type="module" src="app.js?v=2.2.27z1"></script>
 </body>
 </html>
