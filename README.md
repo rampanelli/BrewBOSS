@@ -6,7 +6,7 @@
 
 ---
 
-## Screenshots — v2.2.27z / Capturas — v2.2.27z
+## Screenshots — version 2.x / Capturas — versão 2.x
 
 <table>
   <tr>
@@ -64,9 +64,9 @@ BrewBOSS is a controller for electric brewing equipment. It manages heaters, pum
 | **Recipes your way** | Organize, edit and import recipes from BeerXML, BeerSmith or Brewfather — mash, boil and post-boil all ready to go. |
 | **Always yours** | Web interface in any browser, full LCD and button control even offline, protected access, backup/restore and easy updates. |
 
-### Latest release — v2.2.27z1 (RC10)
+### Latest release — version 2.x
 
-- **New release available:** v2.2.27z1 (RC10) is published for ESP8266 (ESP12E), ESP32-C3 and ESP32-C5 — flash it directly from the [Web Flasher](https://rampanelli.github.io/BrewBOSS/flasher/#flash).
+- **New release available:** version 2.x is published for ESP8266 (ESP12E), ESP32-C3 and ESP32-C5 — flash it directly from the [Web Flasher](https://rampanelli.github.io/BrewBOSS/flasher/#flash).
 - **Even more reliable readings:** temperature monitoring is more consistent and trustworthy throughout the brew day.
 - **Safer boil and post-boil:** refined control of the boil, post-boil and pump behavior for a calmer, more predictable brew.
 - **Steadier, more dependable:** every release focuses on stability, protection and peace of mind so you can concentrate on the beer.
@@ -288,9 +288,9 @@ O BrewBOSS é um controlador para equipamentos de brassagem elétrica. Gerencia 
 | **Receitas do seu jeito** | Organize, edite e importe receitas de BeerXML, BeerSmith ou Brewfather — mostura, fervura e pós-fervura prontas para o seu dia. |
 | **Sempre ao seu alcance** | Interface web em qualquer navegador, operação completa pelo LCD e botões mesmo sem internet, acesso protegido, backup/restauração e atualizações fáceis. |
 
-### Última versão — v2.2.27z1 (RC10)
+### Última versão — versão 2.x
 
-- **Nova versão disponível:** a v2.2.27z1 (RC10) está publicada para ESP8266 (ESP12E), ESP32-C3 e ESP32-C5 — grave direto pelo [Web Flasher](https://rampanelli.github.io/BrewBOSS/flasher/#flash).
+- **Nova versão disponível:** a versão 2.x está publicada para ESP8266 (ESP12E), ESP32-C3 e ESP32-C5 — grave direto pelo [Web Flasher](https://rampanelli.github.io/BrewBOSS/flasher/#flash).
 - **Leituras ainda mais confiáveis:** o acompanhamento de temperatura ficou mais consistente e seguro durante toda a brassagem.
 - **Fervura e pós-fervura mais seguras:** controle refinado da fervura, do pós-fervura e do comportamento da bomba para um processo mais calmo e previsível.
 - **Mais estabilidade e tranquilidade:** cada versão foca em estabilidade, proteção e paz de espírito para você se concentrar na cerveja.
