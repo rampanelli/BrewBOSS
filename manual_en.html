@@ -156,16 +156,22 @@ esptool.py --chip esp8266 --port COMx write_flash 0x200000 BrewBOSS_&lt;version&
       <li ><b>Power on</b> the controller. On boot it starts the filesystem, Wi‑Fi, sensors, LCD and keypad.</li>
       <li ><b>Connect to its access point.</b> By default the device creates a Wi‑Fi network named <code>BrewBOSS</code> (password <code>brewboss</code>), with IP <code>192.168.4.1</code>.</li>
       <li >Join that network with your phone/PC and open <code>http://192.168.4.1</code> in the browser.</li>
-      <li >If <b>login is enabled</b> (Setup → System → Security), a <b>login window</b> appears. Otherwise the interface opens with full access.</li>
+      <li >When the web interface opens, you will be asked for the system security password (login); initially use <code>brewboss</code>.</li>
     </ol>
+    <h3 id="access-passwords">Initial passwords (Wi-Fi and system)</h3>
+    <ul>
+      <li ><b>Wi-Fi network BrewBOSS (AP mode):</b> when connecting to the <code>BrewBOSS</code> network, the password is <code>brewboss</code>.</li>
+      <li ><b>System security / web interface access:</b> when the web interface opens, a login password is requested; initially it is also <code>brewboss</code>.</li>
+      <li ><b>Changing the web interface password:</b> open <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, enter the desired password in the <b>Login password</b> field and save. This is the password used for web interface access.</li>
+    </ul>
     <h3 >Login & access levels</h3>
-    <p >Access protection is optional and <b>disabled by default</b> (no login). To enable it, go to <b>Setup → System → Security</b>, turn the switch ON, set a password and save. When enabled, the default password is <code>brewboss</code>.</p>
+    <p >The web interface is protected by a system security password. Initially the password is <code>brewboss</code>; you can change it at any time in <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, in the <b>Login password</b> field.</p>
     <ul>
       <li ><b>Enter the correct password → LOGIN</b>: full access. The session lasts until the device restarts.</li>
       <li ><b>IGNORE</b>: read-only access — you can see everything but cannot make changes.</li>
       <li ><b>Wrong password</b>: it asks again, up to <b>10 attempts</b>, then falls back to read-only.</li>
     </ul>
-    <p >You change or remove the password in <b>Setup → System → Security</b>. An <b>empty password disables</b> the login entirely.</p>
+    <p >To change the password, go to <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, enter the new password in the <b>Login password</b> field and save.</p>
     <div class="callout note"><b >Forgot the password?</b><span >Re‑flashing the filesystem resets it back to <code>brewboss</code>.</span></div>
     <h3 >Switching to your Wi‑Fi</h3>
     <p >To put the controller on your home network, open <b>Setup → System → WiFi</b>, choose the mode and enter your SSID/password, then <b>Save & Reboot</b>.</p>

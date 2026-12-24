@@ -156,16 +156,22 @@ esptool.py --chip esp8266 --port COMx write_flash 0x200000 BrewBOSS_&lt;version&
       <li ><b>Ligue</b> o controlador. Na inicialização ele inicia o sistema de arquivos, Wi‑Fi, sensores, LCD e teclado.</li>
       <li ><b>Conecte-se ao ponto de acesso.</b> Por padrão o dispositivo cria uma rede Wi‑Fi chamada <code>BrewBOSS</code> (senha <code>brewboss</code>), com IP <code>192.168.4.1</code>.</li>
       <li >Junte-se a essa rede com seu celular/PC e abra <code>http://192.168.4.1</code> no navegador.</li>
-      <li >Se o <b>login estiver ativado</b> (Setup → Sistema → Segurança), uma <b>janela de login</b> aparece. Caso contrário a interface abre com acesso total.</li>
+      <li >Ao abrir a interface web será solicitada a senha de segurança do sistema (login); inicialmente use <code>brewboss</code>.</li>
     </ol>
+    <h3 id="access-passwords">Senhas iniciais (Wi-Fi e sistema)</h3>
+    <ul>
+      <li ><b>Rede Wi-Fi no modo AP:</b> ao conectar na rede <code>BrewBOSS</code>, a senha é <code>brewboss</code>.</li>
+      <li ><b>Segurança do sistema / acesso à interface web:</b> ao abrir a interface web será solicitada uma senha de login; inicialmente ela também é <code>brewboss</code>.</li>
+      <li ><b>Alterar a senha de acesso à interface web:</b> acesse <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, informe a senha desejada no campo <b>Login password</b> e salve. Essa será a senha utilizada para acessar a interface web.</li>
+    </ul>
     <h3 >Login e níveis de acesso</h3>
-    <p >A proteção de acesso é opcional e <b>desativada por padrão</b> (sem login). Para ativá-la, vá em <b>Setup → Sistema → Segurança</b>, ligue o switch, defina uma senha e salve. Quando ativada, a senha padrão é <code>brewboss</code>.</p>
+    <p >A interface web é protegida por uma senha de segurança do sistema. Inicialmente a senha é <code>brewboss</code>; você pode alterá-la a qualquer momento em <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, no campo <b>Login password</b>.</p>
     <ul>
       <li ><b>Digite a senha correta → LOGIN</b>: acesso total. A sessão dura até o dispositivo reiniciar.</li>
       <li ><b>IGNORE</b>: acesso somente leitura — você vê tudo mas não pode fazer alterações.</li>
       <li ><b>Senha errada</b>: pede novamente, até <b>10 tentativas</b>, depois cai em somente leitura.</li>
     </ul>
-    <p >Você altera ou remove a senha em <b>Setup → System → Security</b>. Uma <b>senha vazia desabilita</b> o login completamente.</p>
+    <p >Para alterar a senha, acesse <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, informe a nova senha no campo <b>Login password</b> e salve.</p>
     <div class="callout note"><b >Esqueceu a senha?</b><span >Regravar o sistema de arquivos a redefine para <code>brewboss</code>.</span></div>
     <h3 >Mudando para sua rede Wi‑Fi</h3>
     <p >Para colocar o controlador na sua rede doméstica, abra <b>Setup → System → WiFi</b>, escolha o modo, informe SSID/senha e <b>Save & Reboot</b>.</p>

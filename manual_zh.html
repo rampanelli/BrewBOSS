@@ -156,16 +156,22 @@ esptool.py --chip esp8266 --port COMx write_flash 0x200000 BrewBOSS_&lt;version&
       <li ><b>给控制器通电。</b>启动时它会初始化文件系统、Wi‑Fi、传感器、LCD和键盘。</li>
       <li ><b>连接到它的接入点。</b>默认情况下，设备创建一个名为<code>BrewBOSS</code>的Wi‑Fi网络（密码<code>brewboss</code>），IP为<code>192.168.4.1</code>。</li>
       <li >用您的手机/PC加入该网络，在浏览器中打开<code>http://192.168.4.1</code>。</li>
-      <li >如果<b>登录已启用</b>（设置 → 系统 → 安全），会弹出<b>登录窗口</b>。否则，界面将以完全访问权限打开。</li>
+      <li >打开 Web 界面时会要求输入系统安全密码（登录）；初始密码同样为 <code>brewboss</code>。</li>
     </ol>
+    <h3 id="access-passwords">初始密码（Wi-Fi 和系统）</h3>
+    <ul>
+      <li ><b>AP 模式下的 Wi-Fi 网络：</b>连接 <code>BrewBOSS</code> 网络时，密码为 <code>brewboss</code>。</li>
+      <li ><b>系统安全 / Web 界面访问：</b>打开 Web 界面时会要求输入登录密码；初始密码同样为 <code>brewboss</code>。</li>
+      <li ><b>更改 Web 界面访问密码：</b>打开 <b>SETUP &gt; SYSTEM &gt; SECURITY</b>，在 <b>Login password</b> 字段中输入所需密码并保存。此密码将用于访问 Web 界面。</li>
+    </ul>
     <h3 >登录与访问级别</h3>
-    <p >访问保护是可选的，<b>默认禁用</b>（无需登录）。要启用它，请前往<b>设置 → 系统 → 安全</b>，打开开关，设置密码并保存。启用后，默认密码为<code>brewboss</code>。</p>
+    <p >Web 界面受系统安全密码保护。初始密码为 <code>brewboss</code>；您可以随时在 <b>SETUP &gt; SYSTEM &gt; SECURITY</b> 的 <b>Login password</b> 字段中修改。</p>
     <ul>
       <li ><b>输入正确密码 → 登录</b>：完全访问。会话持续到设备重启。</li>
       <li ><b>忽略</b>：只读访问 — 您可以查看所有内容但无法进行更改。</li>
       <li ><b>密码错误</b>：再次询问，最多<b>10次</b>尝试，然后降级为只读。</li>
     </ul>
-    <p >您可以在<b>设置 → 系统 → 安全</b>中更改或删除密码。<b>空密码将完全禁用</b>登录。</p>
+    <p >如需更改密码，请前往 <b>SETUP &gt; SYSTEM &gt; SECURITY</b>，在 <b>Login password</b> 字段中输入新密码并保存。</p>
     <div class="callout note"><b >忘记密码？</b><span >重新刷写文件系统会将其重置为<code>brewboss</code>。</span></div>
     <h3 >切换到您的Wi‑Fi</h3>
     <p >要将控制器连接到家庭网络，请打开<b>设置 → 系统 → WiFi</b>，选择模式并输入SSID/密码，然后<b>保存并重启</b>。</p>

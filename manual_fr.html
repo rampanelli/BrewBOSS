@@ -156,16 +156,22 @@ esptool.py --chip esp8266 --port COMx write_flash 0x200000 BrewBOSS_&lt;version&
       <li ><b>Allumez</b> le contrôleur. Au démarrage, il initialise le système de fichiers, le Wi‑Fi, les capteurs, l'écran LCD et le clavier.</li>
       <li ><b>Connectez-vous à son point d'accès.</b> Par défaut, l'appareil crée un réseau Wi‑Fi nommé <code>BrewBOSS</code> (mot de passe <code>brewboss</code>), avec l'IP <code>192.168.4.1</code>.</li>
       <li >Rejoignez ce réseau avec votre téléphone/PC et ouvrez <code>http://192.168.4.1</code> dans le navigateur.</li>
-      <li >Si la <b>connexion est activée</b> (Configuration → Système → Sécurité), une <b>fenêtre de connexion</b> apparaît. Sinon, l'interface s'ouvre avec un accès complet.</li>
+      <li >À l'ouverture de l'interface web, le mot de passe de sécurité du système (connexion) est demandé ; initialement, utilisez <code>brewboss</code>.</li>
     </ol>
+    <h3 id="access-passwords">Mots de passe initiaux (Wi-Fi et système)</h3>
+    <ul>
+      <li ><b>Réseau Wi-Fi en mode AP :</b> lors de la connexion au réseau <code>BrewBOSS</code>, le mot de passe est <code>brewboss</code>.</li>
+      <li ><b>Sécurité du système / accès à l'interface web :</b> à l'ouverture de l'interface web, un mot de passe de connexion est demandé ; initialement, c'est aussi <code>brewboss</code>.</li>
+      <li ><b>Modifier le mot de passe d'accès à l'interface web :</b> ouvrez <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, saisissez le mot de passe souhaité dans le champ <b>Login password</b> et enregistrez. Ce mot de passe sera utilisé pour accéder à l'interface web.</li>
+    </ul>
     <h3 >Connexion et niveaux d'accès</h3>
-    <p >La protection d'accès est optionnelle et <b>désactivée par défaut</b> (pas de connexion). Pour l'activer, allez dans <b>Configuration → Système → Sécurité</b>, activez l'interrupteur, définissez un mot de passe et enregistrez. Lorsqu'elle est activée, le mot de passe par défaut est <code>brewboss</code>.</p>
+    <p >L'interface web est protégée par un mot de passe de sécurité du système. Initialement, le mot de passe est <code>brewboss</code> ; vous pouvez le modifier à tout moment dans <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, dans le champ <b>Login password</b>.</p>
     <ul>
       <li ><b>Saisissez le bon mot de passe → CONNEXION</b> : accès complet. La session dure jusqu'au redémarrage de l'appareil.</li>
       <li ><b>IGNORER</b> : accès en lecture seule — vous pouvez tout voir mais pas faire de modifications.</li>
       <li ><b>Mot de passe incorrect</b> : redemande, jusqu'à <b>10 tentatives</b>, puis passe en lecture seule.</li>
     </ul>
-    <p >Vous pouvez changer ou supprimer le mot de passe dans <b>Configuration → Système → Sécurité</b>. Un <b>mot de passe vide désactive</b> complètement la connexion.</p>
+    <p >Pour modifier le mot de passe, allez dans <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, saisissez le nouveau mot de passe dans le champ <b>Login password</b> et enregistrez.</p>
     <div class="callout note"><b >Mot de passe oublié ?</b><span >Reflasher le système de fichiers le réinitialise à <code>brewboss</code>.</span></div>
     <h3 >Passer à votre Wi‑Fi</h3>
     <p >Pour mettre le contrôleur sur votre réseau domestique, ouvrez <b>Configuration → Système → WiFi</b>, choisissez le mode et saisissez votre SSID/mot de passe, puis <b>Enregistrer & Redémarrer</b>.</p>

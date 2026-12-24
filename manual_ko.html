@@ -156,16 +156,22 @@ esptool.py --chip esp8266 --port COMx write_flash 0x200000 BrewBOSS_&lt;version&
       <li >컨트롤러의 <b>전원을 켭니다</b>. 부팅 시 파일 시스템, Wi‑Fi, 센서, LCD 및 키패드를 초기화합니다.</li>
       <li ><b>액세스 포인트에 연결합니다.</b> 기본적으로 기기는 <code>BrewBOSS</code>라는 이름의 Wi‑Fi 네트워크 (비밀번호 <code>brewboss</code>)를 생성하며, IP는 <code>192.168.4.1</code>입니다.</li>
       <li >휴대폰/PC로 해당 네트워크에 연결하고 브라우저에서 <code>http://192.168.4.1</code>을 엽니다.</li>
-      <li ><b>로그인이 활성화</b>된 경우 (설정 → 시스템 → 보안), <b>로그인 창</b>이 나타납니다. 그렇지 않으면 인터페이스가 전체 액세스로 열립니다.</li>
+      <li >웹 인터페이스를 열면 시스템 보안 비밀번호(로그인)가 요청됩니다. 초기에는 <code>brewboss</code>를 입력하세요.</li>
     </ol>
+    <h3 id="access-passwords">초기 비밀번호 (Wi-Fi 및 시스템)</h3>
+    <ul>
+      <li ><b>AP 모드의 Wi-Fi 네트워크:</b> <code>BrewBOSS</code> 네트워크에 연결할 때 비밀번호는 <code>brewboss</code>입니다.</li>
+      <li ><b>시스템 보안 / 웹 인터페이스 액세스:</b> 웹 인터페이스를 열면 로그인 비밀번호가 요청됩니다. 초기에는 이 비밀번호도 <code>brewboss</code>입니다.</li>
+      <li ><b>웹 인터페이스 액세스 비밀번호 변경:</b> <b>SETUP &gt; SYSTEM &gt; SECURITY</b>를 열고 <b>Login password</b> 필드에 원하는 비밀번호를 입력한 후 저장하세요. 이 비밀번호가 웹 인터페이스 액세스에 사용됩니다.</li>
+    </ul>
     <h3 >로그인 및 액세스 수준</h3>
-    <p >액세스 보호는 선택 사항이며 <b>기본적으로 비활성화</b>되어 있습니다 (로그인 없음). 활성화하려면 <b>설정 → 시스템 → 보안</b>으로 이동하여 스위치를 켜고 비밀번호를 설정한 후 저장합니다. 활성화된 경우 기본 비밀번호는 <code>brewboss</code>입니다.</p>
+    <p >웹 인터페이스는 시스템 보안 비밀번호로 보호됩니다. 초기 비밀번호는 <code>brewboss</code>이며, <b>SETUP &gt; SYSTEM &gt; SECURITY</b>의 <b>Login password</b> 필드에서 언제든지 변경할 수 있습니다.</p>
     <ul>
       <li ><b>올바른 비밀번호 입력 → 로그인</b>: 전체 액세스. 세션은 기기가 재시작될 때까지 지속됩니다.</li>
       <li ><b>무시</b>: 읽기 전용 액세스 — 모든 것을 볼 수 있지만 변경할 수 없습니다.</li>
       <li ><b>잘못된 비밀번호</b>: 다시 묻고, 최대 <b>10회</b> 시도 후 읽기 전용으로 전환됩니다.</li>
     </ul>
-    <p ><b>설정 → 시스템 → 보안</b>에서 비밀번호를 변경하거나 제거할 수 있습니다. <b>빈 비밀번호는 로그인을 완전히 비활성화</b>합니다.</p>
+    <p >비밀번호를 변경하려면 <b>SETUP &gt; SYSTEM &gt; SECURITY</b>로 이동하여 <b>Login password</b> 필드에 새 비밀번호를 입력하고 저장하세요.</p>
     <div class="callout note"><b >비밀번호를 잊으셨나요?</b><span >파일 시스템을 다시 플래시하면 <code>brewboss</code>로 재설정됩니다.</span></div>
     <h3 >가정용 Wi‑Fi로 전환</h3>
     <p >컨트롤러를 가정용 네트워크에 연결하려면 <b>설정 → 시스템 → WiFi</b>를 열고 모드를 선택한 후 SSID/비밀번호를 입력하고 <b>저장 및 재부팅</b>합니다.</p>

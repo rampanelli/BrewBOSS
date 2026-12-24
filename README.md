@@ -87,9 +87,14 @@ BrewBOSS is a controller for electric brewing equipment. It manages heaters, pum
 ### Accessing the System
 
 1. **Power on** the controller.
-2. **Connect** to the BrewBOSS access point (Wi‑Fi: `BrewBOSS`, password: `brewboss`, IP: `192.168.4.1`).
+2. **Connect** to the BrewBOSS access point (Wi-Fi: `BrewBOSS`, password: `brewboss`, IP: `192.168.4.1`).
 3. Open `http://192.168.4.1` in a browser.
-4. **Login** — default password is `brewboss` (empty password disables login entirely).
+4. **Login** — when the web interface opens, enter the system security password; initially it is also `brewboss`.
+
+**Initial passwords:**
+- **Wi-Fi `BrewBOSS` (AP mode):** `brewboss`.
+- **Web interface / system security:** `brewboss` initially.
+- To change the web interface password, go to **SETUP > SYSTEM > SECURITY**, enter the desired password in the **Login password** field and save.
 
 **Access levels:** correct password = full access; IGNORE = read-only; wrong password = up to 10 attempts then read-only.
 
@@ -298,9 +303,14 @@ O BrewBOSS é um controlador para equipamentos de brassagem elétrica. Gerencia 
 ### Acessando o Sistema
 
 1. **Ligue** o controlador.
-2. **Conecte-se** ao ponto de acesso BrewBOSS (Wi‑Fi: `BrewBOSS`, senha: `brewboss`, IP: `192.168.4.1`).
+2. **Conecte-se** ao ponto de acesso BrewBOSS (Wi-Fi: `BrewBOSS`, senha: `brewboss`, IP: `192.168.4.1`).
 3. Abra `http://192.168.4.1` no navegador.
-4. **Login** — senha padrão: `brewboss` (senha vazia desabilita o login).
+4. **Login** — ao abrir a interface web, informe a senha de segurança do sistema; inicialmente ela também é `brewboss`.
+
+**Senhas iniciais:**
+- **Wi-Fi `BrewBOSS` (modo AP):** `brewboss`.
+- **Interface web / segurança do sistema:** inicialmente `brewboss`.
+- Para alterar a senha de acesso da interface web, acesse **SETUP > SYSTEM > SECURITY**, informe a senha desejada no campo **Login password** e salve.
 
 **Níveis de acesso:** senha correta = acesso total; IGNORE = somente leitura; senha errada = até 10 tentativas, depois somente leitura.
 

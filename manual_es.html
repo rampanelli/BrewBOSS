@@ -156,16 +156,22 @@ esptool.py --chip esp8266 --port COMx write_flash 0x200000 BrewBOSS_&lt;version&
       <li ><b>Encienda</b> el controlador. Al iniciar, arranca el sistema de archivos, Wi‑Fi, sensores, LCD y teclado.</li>
       <li ><b>Conéctese a su punto de acceso.</b> Por defecto, el dispositivo crea una red Wi‑Fi llamada <code>BrewBOSS</code> (contraseña <code>brewboss</code>), con IP <code>192.168.4.1</code>.</li>
       <li >Únase a esa red con su teléfono/PC y abra <code>http://192.168.4.1</code> en el navegador.</li>
-      <li >Si el <b>inicio de sesión está activado</b> (Configuración → Sistema → Seguridad), aparece una <b>ventana de inicio de sesión</b>. De lo contrario, la interfaz se abre con acceso completo.</li>
+      <li >Al abrir la interfaz web se solicitará la contraseña de seguridad del sistema (inicio de sesión); inicialmente use <code>brewboss</code>.</li>
     </ol>
+    <h3 id="access-passwords">Contraseñas iniciales (Wi-Fi y sistema)</h3>
+    <ul>
+      <li ><b>Red Wi-Fi en modo AP:</b> al conectarse a la red <code>BrewBOSS</code>, la contraseña es <code>brewboss</code>.</li>
+      <li ><b>Seguridad del sistema / acceso a la interfaz web:</b> al abrir la interfaz web se solicita una contraseña de inicio de sesión; inicialmente también es <code>brewboss</code>.</li>
+      <li ><b>Cambiar la contraseña de acceso a la interfaz web:</b> abra <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, ingrese la contraseña deseada en el campo <b>Login password</b> y guarde. Esta será la contraseña utilizada para acceder a la interfaz web.</li>
+    </ul>
     <h3 >Inicio de sesión y niveles de acceso</h3>
-    <p >La protección de acceso es opcional y está <b>desactivada por defecto</b> (sin inicio de sesión). Para activarla, vaya a <b>Configuración → Sistema → Seguridad</b>, active el interruptor, establezca una contraseña y guarde. Cuando está activado, la contraseña por defecto es <code>brewboss</code>.</p>
+    <p >La interfaz web está protegida por una contraseña de seguridad del sistema. Inicialmente la contraseña es <code>brewboss</code>; puede cambiarla en cualquier momento en <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, en el campo <b>Login password</b>.</p>
     <ul>
       <li ><b>Ingrese la contraseña correcta → INICIAR SESIÓN</b>: acceso completo. La sesión dura hasta que el dispositivo se reinicie.</li>
       <li ><b>IGNORAR</b>: acceso de solo lectura — puede ver todo pero no puede hacer cambios.</li>
       <li ><b>Contraseña incorrecta</b>: pregunta de nuevo, hasta <b>10 intentos</b>, luego pasa a solo lectura.</li>
     </ul>
-    <p >Puede cambiar o eliminar la contraseña en <b>Configuración → Sistema → Seguridad</b>. Una <b>contraseña vacía desactiva</b> el inicio de sesión por completo.</p>
+    <p >Para cambiar la contraseña, vaya a <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, ingrese la nueva contraseña en el campo <b>Login password</b> y guarde.</p>
     <div class="callout note"><b >¿Olvidó la contraseña?</b><span >Volver a flashear el sistema de archivos la restablece a <code>brewboss</code>.</span></div>
     <h3 >Cambiando a su Wi‑Fi</h3>
     <p >Para poner el controlador en su red doméstica, abra <b>Configuración → Sistema → WiFi</b>, elija el modo e ingrese su SSID/contraseña, luego <b>Guardar y Reiniciar</b>.</p>

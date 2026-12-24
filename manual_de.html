@@ -156,16 +156,22 @@ esptool.py --chip esp8266 --port COMx write_flash 0x200000 BrewBOSS_&lt;version&
       <li ><b>Schalten Sie den Controller ein.</b> Beim Start initialisiert er das Dateisystem, Wi‑Fi, Sensoren, LCD und Tastenfeld.</li>
       <li ><b>Verbinden Sie sich mit seinem Access Point.</b> Standardmäßig erstellt das Gerät ein Wi‑Fi-Netzwerk namens <code>BrewBOSS</code> (Passwort <code>brewboss</code>) mit der IP <code>192.168.4.1</code>.</li>
       <li >Verbinden Sie sich mit diesem Netzwerk und öffnen Sie <code>http://192.168.4.1</code> im Browser.</li>
-      <li >Wenn der <b>Login aktiviert</b> ist (Setup → System → Sicherheit), erscheint ein <b>Login-Fenster</b>. Andernfalls öffnet sich die Oberfläche mit vollem Zugriff.</li>
+      <li >Beim Öffnen der Weboberfläche wird das System-Sicherheitspasswort (Login) abgefragt; verwenden Sie zunächst <code>brewboss</code>.</li>
     </ol>
+    <h3 id="access-passwords">Erstpasswörter (Wi-Fi und System)</h3>
+    <ul>
+      <li ><b>Wi-Fi-Netzwerk im AP-Modus:</b> Beim Verbinden mit dem Netzwerk <code>BrewBOSS</code> lautet das Passwort <code>brewboss</code>.</li>
+      <li ><b>Systemsicherheit / Zugriff auf die Weboberfläche:</b> Beim Öffnen der Weboberfläche wird ein Login-Passwort verlangt; anfangs ist es ebenfalls <code>brewboss</code>.</li>
+      <li ><b>Passwort für den Zugriff auf die Weboberfläche ändern:</b> Öffnen Sie <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, geben Sie das gewünschte Passwort in das Feld <b>Login password</b> ein und speichern Sie. Dieses Passwort wird für den Zugriff auf die Weboberfläche verwendet.</li>
+    </ul>
     <h3 >Login & Zugriffsebenen</h3>
-    <p >Die Zugriffskontrolle ist optional und <b>standardmäßig deaktiviert</b> (kein Login). Um sie zu aktivieren, gehen Sie zu <b>Setup → System → Sicherheit</b>, schalten Sie den Schalter ein, legen Sie ein Passwort fest und speichern Sie. Wenn aktiviert, ist das Standardpasswort <code>brewboss</code>.</p>
+    <p >Die Weboberfläche ist durch ein System-Sicherheitspasswort geschützt. Anfangs ist das Passwort <code>brewboss</code>; Sie können es jederzeit unter <b>SETUP &gt; SYSTEM &gt; SECURITY</b> im Feld <b>Login password</b> ändern.</p>
     <ul>
       <li ><b>Richtiges Passwort eingeben → LOGIN</b>: voller Zugriff. Die Sitzung dauert bis zum Neustart des Geräts.</li>
       <li ><b>IGNORIEREN</b>: Nur-Lese-Zugriff — Sie können alles sehen, aber keine Änderungen vornehmen.</li>
       <li ><b>Falsches Passwort</b>: erneute Abfrage, bis zu <b>10 Versuche</b>, dann Rückfall auf Nur-Lese-Modus.</li>
     </ul>
-    <p >Sie können das Passwort unter <b>Setup → System → Sicherheit</b> ändern oder entfernen. Ein <b>leeres Passwort deaktiviert</b> den Login vollständig.</p>
+    <p >Um das Passwort zu ändern, gehen Sie zu <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, geben Sie das neue Passwort im Feld <b>Login password</b> ein und speichern Sie.</p>
     <div class="callout note"><b >Passwort vergessen?</b><span >Erneutes Flashen des Dateisystems setzt es auf <code>brewboss</code> zurück.</span></div>
     <h3 >Wechsel zu Ihrem Wi‑Fi</h3>
     <p >Um den Controller in Ihr Heimnetzwerk einzubinden, öffnen Sie <b>Setup → System → WiFi</b>, wählen Sie den Modus und geben Sie SSID/Passwort ein, dann <b>Speichern & Neustart</b>.</p>

@@ -156,16 +156,22 @@ esptool.py --chip esp8266 --port COMx write_flash 0x200000 BrewBOSS_&lt;version&
       <li ><b>Accendi</b> il controller. All'avvio carica il filesystem, Wi‑Fi, sensori, LCD e tastierino.</li>
       <li ><b>Connettiti al suo punto di accesso.</b> Per impostazione predefinita, il dispositivo crea una rete Wi‑Fi chiamata <code>BrewBOSS</code> (password <code>brewboss</code>), con IP <code>192.168.4.1</code>.</li>
       <li >Unisciti a quella rete con il tuo telefono/PC e apri <code>http://192.168.4.1</code> nel browser.</li>
-      <li >Se il <b>login è abilitato</b> (Impostazioni → Sistema → Sicurezza), appare una <b>finestra di login</b>. Altrimenti l'interfaccia si apre con accesso completo.</li>
+      <li >All'apertura dell'interfaccia web viene richiesta la password di sicurezza del sistema (login); inizialmente usa <code>brewboss</code>.</li>
     </ol>
+    <h3 id="access-passwords">Password iniziali (Wi-Fi e sistema)</h3>
+    <ul>
+      <li ><b>Rete Wi-Fi in modalità AP:</b> quando ti connetti alla rete <code>BrewBOSS</code>, la password è <code>brewboss</code>.</li>
+      <li ><b>Sicurezza del sistema / accesso all'interfaccia web:</b> all'apertura dell'interfaccia web viene richiesta una password di login; inizialmente è anch'essa <code>brewboss</code>.</li>
+      <li ><b>Cambiare la password di accesso all'interfaccia web:</b> apri <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, inserisci la password desiderata nel campo <b>Login password</b> e salva. Questa sarà la password utilizzata per accedere all'interfaccia web.</li>
+    </ul>
     <h3 >Login e livelli di accesso</h3>
-    <p >La protezione di accesso è opzionale e <b>disabilitata per impostazione predefinita</b> (nessun login). Per abilitarla, vai su <b>Impostazioni → Sistema → Sicurezza</b>, attiva l'interruttore, imposta una password e salva. Quando abilitato, la password predefinita è <code>brewboss</code>.</p>
+    <p >L'interfaccia web è protetta da una password di sicurezza del sistema. Inizialmente la password è <code>brewboss</code>; puoi cambiarla in qualsiasi momento in <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, nel campo <b>Login password</b>.</p>
     <ul>
       <li ><b>Inserisci la password corretta → LOGIN</b>: accesso completo. La sessione dura fino al riavvio del dispositivo.</li>
       <li ><b>IGNORA</b>: accesso in sola lettura — puoi vedere tutto ma non puoi fare modifiche.</li>
       <li ><b>Password errata</b>: chiede di nuovo, fino a <b>10 tentativi</b>, poi passa alla sola lettura.</li>
     </ul>
-    <p >Puoi cambiare o rimuovere la password in <b>Impostazioni → Sistema → Sicurezza</b>. Una <b>password vuota disabilita</b> completamente il login.</p>
+    <p >Per cambiare la password, vai su <b>SETUP &gt; SYSTEM &gt; SECURITY</b>, inserisci la nuova password nel campo <b>Login password</b> e salva.</p>
     <div class="callout note"><b >Password dimenticata?</b><span >Riflashare il filesystem la riporta a <code>brewboss</code>.</span></div>
     <h3 >Passaggio alla tua rete Wi‑Fi</h3>
     <p >Per mettere il controller sulla tua rete domestica, apri <b>Impostazioni → Sistema → WiFi</b>, scegli la modalità e inserisci SSID/password, quindi <b>Salva e Riavvia</b>.</p>
