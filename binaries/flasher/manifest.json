@@ -1,8 +1,8 @@
 {
   "home": "https://github.com/rampanelli/BrewBOSS",
-  "latest": "2.2.28",
+  "latest": "2.2.28a",
   "testing": [
-    "2.2.28"
+    "2.2.28a"
   ],
   "stable": [
     "2.2.25s",
@@ -241,7 +241,7 @@
       "releaseLabel": "RC4"
     },
     {
-      "version": "2.2.28",
+      "version": "2.2.28a",
       "boards": [
         {
           "id": "esp12e",
@@ -253,11 +253,11 @@
             "size": "4MB"
           },
           "full": {
-            "file": "BrewBOSS_v2.2.28_esp12e_full.bin",
+            "file": "BrewBOSS_v2.2.28a_esp12e_full.bin",
             "offset": 0
           },
           "fw": {
-            "file": "BrewBOSS_v2.2.28_esp12e_fw.bin",
+            "file": "BrewBOSS_v2.2.28a_esp12e_fw.bin",
             "offset": 0
           },
           "single": false
@@ -272,11 +272,11 @@
             "size": "4MB"
           },
           "full": {
-            "file": "BrewBOSS_v2.2.28_esp32c3_full.bin",
+            "file": "BrewBOSS_v2.2.28a_esp32c3_full.bin",
             "offset": 0
           },
           "fw": {
-            "file": "BrewBOSS_v2.2.28_esp32c3_fw.bin",
+            "file": "BrewBOSS_v2.2.28a_esp32c3_fw.bin",
             "offset": 65536
           },
           "single": false
@@ -291,11 +291,11 @@
             "size": "4MB"
           },
           "full": {
-            "file": "BrewBOSS_v2.2.28_esp32c5_full.bin",
+            "file": "BrewBOSS_v2.2.28a_esp32c5_full.bin",
             "offset": 0
           },
           "fw": {
-            "file": "BrewBOSS_v2.2.28_esp32c5_fw.bin",
+            "file": "BrewBOSS_v2.2.28a_esp32c5_fw.bin",
             "offset": 57344
           },
           "single": false
